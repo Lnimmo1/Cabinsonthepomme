@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <title>Cabins On the Pomme | Luxury Cabin & Boutique Wedding Venue</title>
+    <meta name="description" content="Host your dream wedding and enjoy premium cabin lodging at Cabins On the Pomme. Beautiful boutique venue bundling event spaces & cabin stays on Pomme de Terre.">
+    <meta name="keywords" content="wedding venue Missouri, cabin rentals Pomme de Terre, destination wedding cabins, boutique wedding venue, cabin lodging wedding packages">
+    <meta name="robots" content="index, follow">
+    
+    <meta property="og:title" content="Cabins On the Pomme | Luxury Cabin & Wedding Venue">
+    <meta property="og:description" content="Elegant event venue featuring all-inclusive cabin lodging on the beautiful Pomme de Terre. Find package rates and availability online.">
+    <meta property="og:type" content="website">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#1E352F', // Deep woodland green
+                        gold: '#C5A880',   // Warm metallic gold
+                        accent: '#EBE5DC', // Light sand / champagne background
+                        charcoal: '#2C2C2C',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600&family=Playfair+Display:ital,wght=0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["EventVenue", "LodgingBusiness"],
+      "name": "Cabins On the Pomme",
+      "description": "Boutique wedding venue and luxury cabin rental located on Pomme de Terre.",
+      "priceRange": "$$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pomme de Terre Region",
+        "addressRegion": "MO",
+        "addressCountry": "US"
+      }
+    }
+    </script>
+
+    <script>
+        /* EMBEDDED_IMAGES DATABASE
+           This object holds your custom photos once you use the Photo Embedder tool.
+           Do not modify this manually. The tool will inject your images here automatically.
+        */
+        const EMBEDDED_IMAGES = {
+            "hero-bg": "",
+            "cabin-slide-1": "",
+            "cabin-slide-2": "",
+            "cabin-slide-3": "",
+            "cabin-slide-4": "",
+            "venue-grounds": "",
+            "gallery-1": "",
+            "gallery-2": "",
+            "gallery-3": "",
+            "gallery-4": "",
+            "gallery-5": "",
+            "grid-1": "",
+            "grid-2": "",
+            "grid-3": "",
+            "grid-4": "",
+            "grid-5": "",
+            "grid-6": ""
+        };
+
+        // Highly optimized simple path candidate finder
+        function getCandidates(originalSrc) {
+            const candidates = [];
+            let filename = originalSrc.replace(/^images\//i, '').replace(/^Images\//i, '');
+            let base = filename;
+            let ext = 'jpg';
+            const lastDot = filename.lastIndexOf('.');
+            if (lastDot !== -1) {
+                base = filename.substring(0, lastDot);
+                ext = filename.substring(lastDot + 1);
+            }
+
+            const folders = ['images', 'Images'];
+            const extensions = [ext, ext.toLowerCase(), ext.toUpperCase(), 'jpg', 'JPG', 'jpeg', 'png', 'PNG', 'heic', 'HEIC'];
+
+            // Clean up name variants to scan for all forms of Mac/Windows configurations
+            const cleanBase = base.replace(/:/g, ''); 
+            const hyphenBase = base.replace(/:/g, '-'); 
+            const cleanHyphenBase = hyphenBase.replace(/^-+|-+$/g, ''); 
+            const underscoreBase = cleanHyphenBase.replace(/-/g, '_'); 
+
+            const baseVariations = [
+                base,              
+                cleanBase,         
+                cleanHyphenBase,   
+                underscoreBase,    
+                hyphenBase,        
+            ];
+
+            const uniqueBases = [...new Set(baseVariations)];
+
+            folders.forEach(f => {
+                uniqueBases.forEach(ub => {
+                    extensions.forEach(e => {
+                        candidates.push(`${f}/${ub}.${e}`);
+                    });
+                });
+            });
+
+            return [...new Set(candidates)];
+        }
+
+        function handleImgError(img, fallbackUrl) {
+            // First, check if we have an embedded Base64 version of this specific image slot
+            const slotKey = img.dataset.slot;
+            if (slotKey && EMBEDDED_IMAGES[slotKey] && EMBEDDED_IMAGES[slotKey].length > 100) {
+                img.onerror = null;
+                img.src = EMBEDDED_IMAGES[slotKey];
+                console.log(`Successfully loaded embedded photo for slot: ${slotKey}`);
+                return;
+            }
+
+            // If no embedded image exists, search for standard file paths
+            if (!img.dataset.candidates) {
+                const originalSrc = img.getAttribute('data-original-src') || img.getAttribute('src') || '';
+                img.dataset.originalSrc = originalSrc;
+                const candidates = getCandidates(originalSrc).filter(c => c !== originalSrc);
+                img.dataset.candidates = JSON.stringify(candidates);
+                img.dataset.attemptIndex = '0';
+            }
+
+            const candidates = JSON.parse(img.dataset.candidates);
+            let attemptIndex = parseInt(img.dataset.attemptIndex, 10);
+
+            if (attemptIndex < candidates.length) {
+                const nextSrc = candidates[attemptIndex];
+                img.dataset.attemptIndex = (attemptIndex + 1).toString();
+                img.src = nextSrc;
+                console.log(`Auto-routing matching file: ${nextSrc}`);
+            } else {
+                // Double check if there's any preloaded embedded cache in local storage (for builder previews)
+                const cached = localStorage.getItem(`pomme_cached_${slotKey}`);
+                if (cached) {
+                    img.onerror = null;
+                    img.src = cached;
+                    console.log(`Loaded temporary browser-cached photo for slot: ${slotKey}`);
+                    return;
+                }
+
+                // If nothing works, display the premium stock backup image
+                img.onerror = null;
+                img.src = fallbackUrl;
+                console.log(`Defaulted image to online fallback: ${fallbackUrl}`);
+            }
+        }
+
+        // Apply embedded images on initial load if present
+        function initializeEmbeddedImages() {
+            document.querySelectorAll('img[data-slot]').forEach(img => {
+                const slotKey = img.dataset.slot;
+                
+                // Try hardcoded database first
+                if (slotKey && EMBEDDED_IMAGES[slotKey] && EMBEDDED_IMAGES[slotKey].length > 100) {
+                    img.src = EMBEDDED_IMAGES[slotKey];
+                    img.onerror = null;
+                } 
+                // Try temporary browser cache next (helps when building)
+                else {
+                    const cached = localStorage.getItem(`pomme_cached_${slotKey}`);
+                    if (cached) {
+                        img.src = cached;
+                        img.onerror = null;
+                    }
+                }
+            });
+
+            // Initialize Stripe Configurations on load
+            initializeStripeConfig();
+        }
+
+        function initializeStripeConfig() {
+            const cachedStripe = localStorage.getItem('pomme_stripe_config');
+            if (cachedStripe) {
+                try {
+                    const parsed = JSON.parse(cachedStripe);
+                    Object.keys(parsed).forEach(key => {
+                        STRIPE_CONFIG[key] = parsed[key];
+                    });
+                } catch(e) { 
+                    console.error("Failed loading local stripe cache config", e); 
+                }
+            }
+
+            // Sync values to the Creator Panel inputs if loaded
+            const depInput = document.getElementById('stripe-input-deposit');
+            const oneInput = document.getElementById('stripe-input-1day');
+            const twoInput = document.getElementById('stripe-input-2day');
+
+            if (depInput) depInput.value = STRIPE_CONFIG['deposit-link'] || '';
+            if (oneInput) oneInput.value = STRIPE_CONFIG['1-day-wedding-link'] || '';
+            if (twoInput) twoInput.value = STRIPE_CONFIG['2-day-wedding-link'] || '';
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-charcoal flex flex-col min-h-screen">
+
+    <header class="bg-forest text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <a href="#" class="text-xl md:text-2xl font-bold tracking-wide text-gold">Cabins On the Pomme</a>
+                <p class="text-xs text-stone-300 tracking-widest uppercase italic">Lodging & Venue</p>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 items-center font-medium text-sm tracking-wider uppercase">
+                <a href="#about" class="hover:text-gold transition duration-200">The Experience</a>
+                <a href="#cabins" class="hover:text-gold transition duration-200">The Cabin</a>
+                <a href="#venue" class="hover:text-gold transition duration-200">Wedding Venue</a>
+                <a href="#gallery" class="hover:text-gold transition duration-200">Gallery</a>
+                <a href="#tour" class="hover:text-gold transition duration-200">Video Tour</a>
+                <a href="#pricing" class="hover:text-gold transition duration-200">Rates</a>
+                <a href="#inquire" class="bg-gold text-forest px-5 py-2.5 rounded-sm hover:bg-white hover:text-forest transition duration-250 font-bold">Inquire Now</a>
+            </nav>
+
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-forest border-t border-emerald-900 px-6 py-4 space-y-4 text-sm uppercase tracking-wider">
+            <a href="#about" class="block text-white hover:text-gold py-2">The Experience</a>
+            <a href="#cabins" class="block text-white hover:text-gold py-2">The Cabin</a>
+            <a href="#venue" class="block text-white hover:text-gold py-2">Wedding Venue</a>
+            <a href="#gallery" class="block text-white hover:text-gold py-2">Gallery</a>
+            <a href="#tour" class="block text-white hover:text-gold py-2">Video Tour</a>
+            <a href="#pricing" class="block text-white hover:text-gold py-2">Rates</a>
+            <a href="#inquire" class="block text-center bg-gold text-forest py-3 rounded-sm font-bold">Inquire Now</a>
+        </div>
+    </header>
+
+    <section class="relative bg-forest text-white py-24 md:py-36 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="images/hero-bg.jpg" 
+                 data-slot="hero-bg"
+                 onerror="handleImgError(this, 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80')" 
+                 alt="Cabins on the Pomme Grounds" 
+                 class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-forest/50 to-forest"></div>
+        
+        <div class="relative max-w-4xl mx-auto text-center px-6 z-10">
+            <span class="text-gold tracking-widest uppercase text-sm font-semibold block mb-4">Secluded Woodland Escape</span>
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">Where Romantic Lodging Meets Your Dream Day</h1>
+            <p class="text-lg md:text-xl text-stone-300 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                An exquisite boutique event venue offering our premier, on-site cabin nestled beautifully along the Pomme de Terre region.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#pricing" class="bg-gold text-forest px-8 py-4 font-bold tracking-wide rounded-sm hover:bg-white transition duration-200">View Wedding Packages</a>
+                <a href="#inquire" class="border border-white/50 text-white px-8 py-4 font-bold tracking-wide rounded-sm hover:bg-white/10 transition duration-200">Check Date Availability</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-gold tracking-wider uppercase text-xs font-bold block mb-2">The Pomme Experience</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-forest mb-6">A Secluded Sanctuary for Celebrations</h2>
+                <p class="text-stone-600 leading-relaxed mb-6">
+                    Why rush your wedding into a single afternoon? At Cabins On the Pomme, we bundle premium cabin accommodation together with our beautiful rustic event spaces. 
+                </p>
+                <p class="text-stone-600 leading-relaxed mb-6">
+                    Our standard packages automatically include lodging reservations for our on-site luxury cabin. This gives your bridal party, family, or close friends a gorgeous place to relax, prep, and stay overnight right on-property before and after you say "I Do."
+                </p>
+                <div class="grid grid-cols-2 gap-6 mt-8">
+                    <div class="border-l-2 border-gold pl-4">
+                        <span class="block text-2xl font-serif text-forest font-bold">Luxury Cabin</span>
+                        <span class="text-xs text-stone-500 uppercase tracking-wider">Fully-Equipped On Site</span>
+                    </div>
+                    <div class="border-l-2 border-gold pl-4">
+                        <span class="block text-2xl font-serif text-forest font-bold">12 Hours</span>
+                        <span class="text-xs text-stone-500 uppercase tracking-wider">Full Venue Event Access</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-accent rounded-lg p-8 md:p-12 relative flex flex-col justify-between min-h-[350px] shadow-sm">
+                <div class="absolute top-0 right-0 p-4">
+                    <span class="text-forest/30 text-8xl font-serif font-bold">“</span>
+                </div>
+                <p class="text-lg italic text-forest font-medium relative z-10 leading-relaxed">
+                    "We designed our space so couples could breathe. Having the wedding venue and our cozy cabin steps away from each other completely removed the stress of wedding-day travel."
+                </p>
+                <div class="mt-8">
+                    <h4 class="font-bold text-forest text-sm uppercase tracking-wide">Brian, Stephanie Nimmo and Team</h4>
+                    <p class="text-xs text-stone-500">Your Local Hosts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cabins" class="py-20 bg-stone-100 border-t border-stone-200">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold tracking-wider uppercase text-xs font-bold block mb-2">Private Getaway</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-forest">The Luxury Cabin</h2>
+                <p class="text-stone-600 mt-4">When not hosted as part of weddings, our cabin is independently bookable on Airbnb & VRBO for peaceful weekend retreats.</p>
+            </div>
+            
+            <div class="bg-white rounded-md overflow-hidden shadow-sm hover:shadow-md transition duration-300 flex flex-col md:flex-row max-w-4xl mx-auto">
+                <div id="cabin-slideshow-container" class="relative w-full md:w-1/2 h-64 md:min-h-[400px] bg-stone-200 overflow-hidden flex-shrink-0">
+                    <div id="cabin-slides-inner" class="relative w-full h-full">
+                        <!-- Slide 1 -->
+                        <div class="cabin-slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out z-10">
+                            <img src="images/cabin-slide-1.jpg" 
+                                 data-slot="cabin-slide-1"
+                                 onerror="handleImgError(this, 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80')" 
+                                 alt="Cabin Exterior" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="cabin-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out z-0">
+                            <img src="images/cabin-slide-2.jpg" 
+                                 data-slot="cabin-slide-2"
+                                 onerror="handleImgError(this, 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80')" 
+                                 alt="Cabin Interior Bedroom" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="cabin-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out z-0">
+                            <img src="images/cabin-slide-3.jpg" 
+                                 data-slot="cabin-slide-3"
+                                 onerror="handleImgError(this, 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80')" 
+                                 alt="Cabin Living Space" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="cabin-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out z-0">
+                            <img src="images/cabin-slide-4.jpg" 
+                                 data-slot="cabin-slide-4"
+                                 onerror="handleImgError(this, 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80')" 
+                                 alt="Cabin Detail Decor" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Navigation Arrows -->
+                    <button onclick="prevCabinSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-forest/60 hover:bg-gold hover:text-forest text-white w-8 h-8 rounded-full flex items-center justify-center transition shadow-md focus:outline-none" aria-label="Previous Cabin Slide">
+                        &#10094;
+                    </button>
+                    <button onclick="nextCabinSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-forest/60 hover:bg-gold hover:text-forest text-white w-8 h-8 rounded-full flex items-center justify-center transition shadow-md focus:outline-none" aria-label="Next Cabin Slide">
+                        &#10095;
+                    </button>
+
+                    <!-- Indicator Dots -->
+                    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex space-x-1.5">
+                        <button onclick="goToCabinSlide(0)" class="cabin-slide-dot w-2 h-2 rounded-full bg-gold transition duration-200" aria-label="Go to cabin slide 1"></button>
+                        <button onclick="goToCabinSlide(1)" class="cabin-slide-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition duration-200" aria-label="Go to cabin slide 2"></button>
+                        <button onclick="goToCabinSlide(2)" class="cabin-slide-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition duration-200" aria-label="Go to cabin slide 3"></button>
+                        <button onclick="goToCabinSlide(3)" class="cabin-slide-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition duration-200" aria-label="Go to cabin slide 4"></button>
+                    </div>
+                </div>
+                
+                <div class="p-8 md:p-12 flex flex-col justify-between flex-grow">
+                    <div>
+                        <span class="text-gold text-xs font-bold uppercase tracking-widest block mb-1">On-Site Lodging</span>
+                        <h3 class="text-3xl font-bold text-forest mb-4">The Woodside Hideaway</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                            A charming log design fitted with modern amenities, custom local woodwork, large windows looking out into pristine forest paths, and a private master suite perfect for wedding preparations and overnight retreats.
+                        </p>
+                        <ul class="text-xs text-stone-500 space-y-2 mb-8">
+                            <li class="flex items-center"><span class="text-gold mr-2">✓</span> Sleeps up to 4 Guests comfortably</li>
+                            <li class="flex items-center"><span class="text-gold mr-2">✓</span> Full kitchen setup & private fire pit</li>
+                            <li class="flex items-center"><span class="text-gold mr-2">✓</span> Scenic woodland views & preparation suite structure</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-stone-50 -mx-8 -mb-8 md:-mx-12 md:-mb-12 p-6 md:p-8 border-t border-stone-100 flex flex-wrap justify-between items-center gap-4">
+                        <span class="text-stone-700 text-sm font-semibold">Standalone Vacation Rental Links:</span>
+                        <div class="flex space-x-6">
+                            <a href="https://airbnb.com" target="_blank" class="text-forest text-xs font-bold uppercase tracking-wider hover:text-gold transition flex items-center">
+                                Airbnb Link <span class="ml-1">&rarr;</span>
+                            </a>
+                            <a href="https://vrbo.com" target="_blank" class="text-forest text-xs font-bold uppercase tracking-wider hover:text-gold transition flex items-center">
+                                VRBO Link <span class="ml-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="venue" class="py-20 bg-forest text-white">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="text-gold tracking-wider uppercase text-xs font-bold block">Intimate & Gorgeous</span>
+                <h2 class="text-3xl md:text-4xl font-bold">The Event Grounds</h2>
+                <p class="text-stone-300 leading-relaxed text-sm">
+                    Our property is optimized for elegant outdoor ceremonies and intimate receptions. Whether you are hosting 100 guests or looking for a cozy, simple elopement, we offer the perfect canvas for your memories.
+                </p>
+                <div class="space-y-4 pt-4">
+                    <div class="flex items-start">
+                        <div class="bg-gold/20 text-gold p-2 rounded-full mr-4 text-xs font-bold">01</div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">Outdoor Woodland Ceremony Spaces</h4>
+                            <p class="text-stone-400 text-xs">Surround your vows with mature timber lines and local landscaping accents.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-gold/20 text-gold p-2 rounded-full mr-4 text-xs font-bold">02</div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">Indoor Event Space Option</h4>
+                            <p class="text-stone-400 text-xs">Elegant, climate-controlled setup for dining, dancing, and cocktail hours.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-gold/20 text-gold p-2 rounded-full mr-4 text-xs font-bold">03</div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">Stress-Free Rehearsals</h4>
+                            <p class="text-stone-400 text-xs">All 1-day and 2-day packages include a 2-hour rehearsal space booking scheduled for the day prior.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="rounded-lg overflow-hidden shadow-xl border border-white/10">
+                <img src="images/venue-grounds.jpg" 
+                     data-slot="venue-grounds"
+                     onerror="handleImgError(this, 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80')" 
+                     alt="Cabins on the Pomme Wedding Venue Grounds" 
+                     class="w-full h-96 object-cover">
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 mt-12">
+            <div class="bg-stone-800 rounded-lg p-6 border border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="max-w-xl">
+                    <h3 class="text-xl font-bold text-gold mb-2 font-serif">Seamless Sync Lock Logic</h3>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        Because we list our lodging on Airbnb & VRBO, booking a wedding on our site initiates an automatic dates block across all travel platforms for our cabin.
+                    </p>
+                </div>
+                <div class="bg-black/30 rounded p-4 border border-white/5 space-y-1 w-full md:w-80 flex-shrink-0">
+                    <div class="flex justify-between text-[10px] font-mono"><span class="text-stone-400">Wedding Dates Locked:</span> <span class="text-green-400">Secure</span></div>
+                    <div class="flex justify-between text-[10px] font-mono"><span class="text-stone-400">Sync Status to Airbnb:</span> <span class="text-emerald-400">Locked 🔒</span></div>
+                    <div class="flex justify-between text-[10px] font-mono"><span class="text-stone-400">Sync Status to VRBO:</span> <span class="text-emerald-400">Locked 🔒</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold tracking-wider uppercase text-xs font-bold block mb-2">Woodland Whispers</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-forest">Inspiration Gallery</h2>
+                <p class="text-stone-600 mt-4 text-sm leading-relaxed">
+                    Browse our interactive slideshow or explore our grid of beautiful properties below. 
+                    Personalize your layouts anytime by adding files named <code class="bg-stone-100 text-gold px-1.5 py-0.5 rounded font-mono font-bold text-xs">gallery-1.jpg</code> up to <code class="bg-stone-100 text-gold px-1.5 py-0.5 rounded font-mono font-bold text-xs">gallery-5.jpg</code>, and <code class="bg-stone-100 text-gold px-1.5 py-0.5 rounded font-mono font-bold text-xs">grid-1.jpg</code> up to <code class="bg-stone-100 text-gold px-1.5 py-0.5 rounded font-mono font-bold text-xs">grid-6.jpg</code> directly into your images folder!
+                </p>
+            </div>
+
+            <div class="relative max-w-5xl mx-auto rounded-lg overflow-hidden shadow-xl bg-forest border border-stone-200" style="aspect-ratio: 16/9; max-height: 550px;">
+                <div id="slideshow-container" class="relative w-full h-full">
+                    
+                    <!-- Slide 1 -->
+                    <div class="slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out z-10">
+                        <img src="images/gallery-1.jpg" 
+                             data-slot="gallery-1"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80')" 
+                             alt="Woodland Wedding Vows" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-white">
+                            <h3 class="text-lg md:text-2xl font-bold font-serif text-gold">Woodland Wedding Vows</h3>
+                            <p class="text-xs md:text-sm text-stone-200 mt-1">Say your forever vows surrounded by beautiful, majestic towering Missouri timber.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out z-0">
+                        <img src="images/gallery-2.jpg" 
+                             data-slot="gallery-2"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80')" 
+                             alt="Cozy Cabin Mornings" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-white">
+                            <h3 class="text-lg md:text-2xl font-bold font-serif text-gold">Cozy Cabin Mornings</h3>
+                            <p class="text-xs md:text-sm text-stone-200 mt-1">Wake up to pristine forest views and hand-crafted rustic wood details.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out z-0">
+                        <img src="images/gallery-3.jpg" 
+                             data-slot="gallery-3"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80')" 
+                             alt="Intimate Event Receptions" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-white">
+                            <h3 class="text-lg md:text-2xl font-bold font-serif text-gold">Intimate Outdoor Receptions</h3>
+                            <p class="text-xs md:text-sm text-stone-200 mt-1">Dine and celebrate under the stars with romantic local landscaping accents.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out z-0">
+                        <img src="images/gallery-4.jpg" 
+                             data-slot="gallery-4"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80')" 
+                             alt="Scenic Nature Walks" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-white">
+                            <h3 class="text-lg md:text-2xl font-bold font-serif text-gold">Scenic Nature Trails</h3>
+                            <p class="text-xs md:text-sm text-stone-200 mt-1">Explore pristine private paths winding through beautiful Buffalo/Dallas County woodlands.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out z-0">
+                        <img src="images/gallery-5.jpg" 
+                             data-slot="gallery-5"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1519225495810-7512c696505a?auto=format&fit=crop&w=1200&q=80')" 
+                             alt="Unforgettable Celebrations" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-white">
+                            <h3 class="text-lg md:text-2xl font-bold font-serif text-gold">Unforgettable Celebrations</h3>
+                            <p class="text-xs md:text-sm text-stone-200 mt-1">Make memories that last a lifetime in our beautifully secluded sanctuary.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Navigation Arrows -->
+                <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-forest/60 hover:bg-gold hover:text-forest text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-md focus:outline-none" aria-label="Previous Slide">
+                    &#10094;
+                </button>
+                <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-forest/60 hover:bg-gold hover:text-forest text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-md focus:outline-none" aria-label="Next Slide">
+                    &#10095;
+                </button>
+
+                <!-- Indicator Dots -->
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex space-x-2">
+                    <button onclick="goToSlide(0)" class="slide-dot w-2.5 h-2.5 rounded-full bg-gold transition duration-200" aria-label="Go to slide 1"></button>
+                    <button onclick="goToSlide(1)" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition duration-200" aria-label="Go to slide 2"></button>
+                    <button onclick="goToSlide(2)" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition duration-200" aria-label="Go to slide 3"></button>
+                    <button onclick="goToSlide(3)" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition duration-200" aria-label="Go to slide 4"></button>
+                    <button onclick="goToSlide(4)" class="slide-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition duration-200" aria-label="Go to slide 5"></button>
+                </div>
+            </div>
+
+            <div class="mt-20">
+                <div class="text-center mb-10">
+                    <h3 class="text-2xl md:text-3xl font-bold font-serif text-forest">Explore Our Property</h3>
+                    <p class="text-stone-500 text-xs uppercase tracking-widest mt-1">Details, Decor & Secluded Spaces</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <!-- Grid Image 1 -->
+                    <div class="group relative overflow-hidden rounded-md shadow-sm aspect-[4/3] bg-stone-100 border border-stone-200">
+                        <img src="images/grid-1.jpg" 
+                             data-slot="grid-1"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80')" 
+                             alt="Cabin Loft bedroom" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-forest/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                            <span class="text-white text-xs uppercase tracking-wider font-bold">Rustic Loft Bedroom</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Image 2 -->
+                    <div class="group relative overflow-hidden rounded-md shadow-sm aspect-[4/3] bg-stone-100 border border-stone-200">
+                        <img src="images/grid-2.jpg" 
+                             data-slot="grid-2"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1465488867967-ffb57e7f0a89?auto=format&fit=crop&w=800&q=80')" 
+                             alt="Beautiful timber arbor details" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-forest/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                            <span class="text-white text-xs uppercase tracking-wider font-bold">Woodland Ceremony Arbor</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Image 3 -->
+                    <div class="group relative overflow-hidden rounded-md shadow-sm aspect-[4/3] bg-stone-100 border border-stone-200">
+                        <img src="images/grid-3.jpg" 
+                             data-slot="grid-3"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=800&q=80')" 
+                             alt="Table setting setup details" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-forest/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                            <span class="text-white text-xs uppercase tracking-wider font-bold">Elegant Reception Details</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Image 4 -->
+                    <div class="group relative overflow-hidden rounded-md shadow-sm aspect-[4/3] bg-stone-100 border border-stone-200">
+                        <img src="images/grid-4.jpg" 
+                             data-slot="grid-4"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1488462237308-ecaa28b729d7?auto=format&fit=crop&w=800&q=80')" 
+                             alt="Cabin outdoor porch swings" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-forest/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                            <span class="text-white text-xs uppercase tracking-wider font-bold">Porch Overlook Swings</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Image 5 -->
+                    <div class="group relative overflow-hidden rounded-md shadow-sm aspect-[4/3] bg-stone-100 border border-stone-200">
+                        <img src="images/grid-5.jpg" 
+                             data-slot="grid-5"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1520158669028-eb1368b64932?auto=format&fit=crop&w=800&q=80')" 
+                             alt="Campfire pit under night lights" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-forest/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                            <span class="text-white text-xs uppercase tracking-wider font-bold">Stone Campfire Pit</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Image 6 -->
+                    <div class="group relative overflow-hidden rounded-md shadow-sm aspect-[4/3] bg-stone-100 border border-stone-200">
+                        <img src="images/grid-6.jpg" 
+                             data-slot="grid-6"
+                             onerror="handleImgError(this, 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80')" 
+                             alt="Pristine forest trails" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-forest/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                            <span class="text-white text-xs uppercase tracking-wider font-bold">Scenic Nature Paths</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tour" class="py-20 bg-stone-100 border-t border-stone-200">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <span class="text-gold tracking-wider uppercase text-xs font-bold block mb-2">Virtual Walkthrough</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-forest mb-6">Cinematic Property Tour</h2>
+            <p class="text-stone-600 max-w-2xl mx-auto mb-10 text-sm leading-relaxed">
+                Take a breathtaking walk through our secluded timber cabin and gorgeous event spaces. Experience the natural beauty of the Pomme de Terre region from home.
+            </p>
+            
+            <div class="relative aspect-video rounded-lg overflow-hidden shadow-lg border border-stone-200 bg-stone-900">
+                <iframe class="w-full h-full" 
+                        src="https://www.youtube-nocookie.com/embed/ffewzNY6OeI?rel=0" 
+                        title="Cabins On the Pomme Video Tour" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+            </div>
+            
+            <p class="text-xs text-stone-500 mt-4 leading-relaxed italic">
+                Our video stream is running securely under modern HTML guidelines, optimized for rapid rendering on both computers and mobile screens!
+            </p>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold tracking-wider uppercase text-xs font-bold block mb-2">Transparent Investment</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-forest">Packages & Clear Pricing</h2>
+                <p class="text-stone-600 mt-4">We believe in transparent pricing. No hidden cleaning fees, no surprise event fees. Select a package model below to review baseline rates and features.</p>
+                
+                <div class="inline-flex rounded-md p-1 bg-stone-100 border border-stone-200 mt-8 gap-1">
+                    <button id="tab-btn-1" onclick="switchPricingTab(1)" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition duration-150 bg-forest text-white shadow-sm">
+                        1-Day Wedding
+                    </button>
+                    <button id="tab-btn-2" onclick="switchPricingTab(2)" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition duration-150 text-stone-600 hover:text-stone-900">
+                        2-Day Wedding
+                    </button>
+                    <button id="tab-btn-3" onclick="switchPricingTab(3)" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition duration-150 text-stone-600 hover:text-stone-900">
+                        Elopements
+                    </button>
+                </div>
+            </div>
+
+            <div id="pricing-tab-content" class="max-w-4xl mx-auto">
+                
+                <!-- CARD 1: 1-Day Wedding -->
+                <div id="pricing-card-1" class="bg-stone-50 border border-stone-200 rounded-lg p-8 md:p-12 shadow-sm transition duration-300">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-stone-200 pb-6 mb-8 gap-4">
+                        <div>
+                            <span class="bg-stone-200 text-stone-700 text-[10px] font-bold px-2.5 py-1 rounded-sm uppercase tracking-wider">Premium Access</span>
+                            <h3 class="text-3xl font-bold text-forest mt-2">1-Day Wedding Package</h3>
+                        </div>
+                        <div class="text-left md:text-right">
+                            <p class="text-3xl font-serif font-bold text-forest">$4,000 <span class="text-xs text-stone-500 font-sans font-light">Weekend (Fri-Sun)</span></p>
+                            <p class="text-xl font-serif text-stone-500 font-bold mt-1">$2,500 <span class="text-xs text-stone-500 font-sans font-light">Weekday (Mon-Thu)</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-800 uppercase tracking-wider mb-4">Package Inclusions</h4>
+                            <ul class="text-sm text-stone-600 space-y-3">
+                                <li class="flex items-start"><span class="text-gold mr-3 mt-0.5">✔</span> <strong>12-Hour Venue Access:</strong> 11:00 AM to 11:00 PM on event day.</li>
+                                <li class="flex items-start"><span class="text-gold mr-3 mt-0.5">✔</span> <strong>Integrated Cabin Stay:</strong> Sleep accommodation in our premium cabin for 1 night.</li>
+                                <li class="flex items-start"><span class="text-gold mr-3 mt-0.5">✔</span> <strong>Rehearsal Frame:</strong> 2-hour wedding rehearsal space provided prior.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded border border-stone-200/60 flex flex-col justify-between">
+                            <div>
+                                <h5 class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Booking Payment Breakdown</h5>
+                                <p class="text-stone-700 text-sm leading-relaxed">
+                                    To secure your 1-day wedding block on our master calendar and disable external vacation rental platforms, a deposit is required.
+                                </p>
+                            </div>
+                            <div class="mt-4 border-t border-stone-100 pt-4 flex justify-between items-center">
+                                <span class="text-xs font-semibold text-stone-600">Booking Deposit:</span>
+                                <span class="text-base font-bold text-forest">$700.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <a href="#inquire" onclick="preselectPackage('1-day-wedding')" class="inline-block bg-forest text-white px-8 py-3.5 rounded-sm font-bold tracking-wider uppercase text-xs hover:bg-gold hover:text-forest transition">Select 1-Day Package</a>
+                    </div>
+                </div>
+
+                <!-- CARD 2: 2-Day Wedding -->
+                <div id="pricing-card-2" class="hidden bg-stone-50 border border-gold rounded-lg p-8 md:p-12 shadow-sm transition duration-300 relative">
+                    <div class="absolute -top-3 right-8 bg-gold text-forest font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-sm shadow-sm">Most Popular Option</div>
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-stone-200 pb-6 mb-8 gap-4">
+                        <div>
+                            <span class="bg-forest text-gold text-[10px] font-bold px-2.5 py-1 rounded-sm uppercase tracking-wider">Extended Retreat</span>
+                            <h3 class="text-3xl font-bold text-forest mt-2">2-Day Wedding Experience</h3>
+                        </div>
+                        <div class="text-left md:text-right">
+                            <p class="text-3xl font-serif font-bold text-forest">$5,000 <span class="text-xs text-stone-500 font-sans font-light">Weekend (Fri-Sun)</span></p>
+                            <p class="text-xl font-serif text-stone-500 font-bold mt-1">$3,500 <span class="text-xs text-stone-500 font-sans font-light">Weekday (Mon-Thu)</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-800 uppercase tracking-wider mb-4">Package Inclusions</h4>
+                            <ul class="text-sm text-stone-600 space-y-3">
+                                <li class="flex items-start"><span class="text-gold mr-3 mt-0.5">✔</span> <strong>12-Hour Venue Access:</strong> 11:00 AM to 11:00 PM on event day.</li>
+                                <li class="flex items-start"><span class="text-gold mr-3 mt-0.5">✔</span> <strong>Dual Night Cabin Stay:</strong> Sleep accommodations in our premium cabin for 2 full nights.</li>
+                                <li class="flex items-start"><span class="text-gold mr-3 mt-0.5">✔</span> <strong>Stress-Free Timeline:</strong> Plentiful setup time on the afternoon prior.</li>
+                                <li class="flex items-start"><span class="text-gold mr-3 mt-0.5">✔</span> <strong>Included Rehearsal Frame:</strong> 2-hour rehearsal slot provided.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded border border-stone-200/60 flex flex-col justify-between">
+                            <div>
+                                <h5 class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Booking Payment Breakdown</h5>
+                                <p class="text-stone-700 text-sm leading-relaxed">
+                                    Reserve our cabin for consecutive days, pulling it out of external vacation rental loops automatically.
+                                </p>
+                            </div>
+                            <div class="mt-4 border-t border-stone-100 pt-4 flex justify-between items-center">
+                                <span class="text-xs font-semibold text-stone-600">Booking Deposit:</span>
+                                <span class="text-base font-bold text-forest">$700.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <a href="#inquire" onclick="preselectPackage('2-day-wedding')" class="inline-block bg-forest text-white px-8 py-3.5 rounded-sm font-bold tracking-wider uppercase text-xs hover:bg-gold hover:text-forest transition">Select 2-Day Package</a>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Elopements -->
+                <div id="pricing-card-3" class="hidden bg-stone-50 border border-stone-200 rounded-lg p-8 md:p-12 shadow-sm transition duration-300">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-stone-200 pb-6 mb-8 gap-4">
+                        <div>
+                            <span class="bg-stone-200 text-stone-700 text-[10px] font-bold px-2.5 py-1 rounded-sm uppercase tracking-wider">Intimate Elopements</span>
+                            <h3 class="text-3xl font-bold text-forest mt-2">Boutique Elopements</h3>
+                        </div>
+                        <div class="text-left md:text-right">
+                            <p class="text-3xl font-serif font-bold text-forest">$500 <span class="text-xs text-stone-500 font-sans font-light">Outside Venue Option</span></p>
+                            <p class="text-xl font-serif text-stone-500 font-bold mt-1">$600 <span class="text-xs text-stone-500 font-sans font-light">Inside Venue Option</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h4 class="font-bold text-sm text-stone-800 uppercase tracking-wider mb-4">Package Inclusions</h4>
+                            <ul class="text-sm text-stone-600 space-y-3">
+                                <li class="flex items-start"><span class="text-gold mr-3 mt-0.5">✔</span> <strong>4-Hour Venue Slot:</strong> Dedicated use of the chosen venue grounds.</li>
+                                <li class="flex items-start"><span class="text-gold mr-3 mt-0.5">✔</span> <strong>Flexible Time Blocks:</strong> Structured and customizable setup options.</li>
+                                <li class="flex items-start"><span class="text-gold mr-3 mt-0.5">✔</span> <em>Note: Overnight cabin lodging is not included inside elopement-only packages.</em></li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded border border-stone-200/60 flex flex-col justify-between">
+                            <div>
+                                <h5 class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Booking Payment Breakdown</h5>
+                                <p class="text-stone-700 text-sm leading-relaxed">
+                                    Elopements must pay in full at the time of booking to secure and lock in event days.
+                                </p>
+                            </div>
+                            <div class="mt-4 border-t border-stone-100 pt-4 flex justify-between items-center">
+                                <span class="text-xs font-semibold text-stone-600">Booking Total Due:</span>
+                                <span class="text-base font-bold text-forest">Pay In Full</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <a href="#inquire" onclick="preselectPackage('elopement-outside')" class="inline-block bg-forest text-white px-8 py-3.5 rounded-sm font-bold tracking-wider uppercase text-xs hover:bg-gold hover:text-forest transition">Select Elopement Package</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="inquire" class="py-20 bg-stone-100 border-t border-stone-200">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-gold tracking-wider uppercase text-xs font-bold block mb-2">Inquire & Secure Your Date</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-forest">Start Your Booking & Dynamic Sync</h2>
+                <p class="text-stone-600 mt-4">Select your choices below to instantly verify event rates, calculate required lodging nights, and preview our calendar locking routine.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-stone-200 p-8">
+                
+                <form id="wedding-inquiry-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="handleInquirySubmission(event)" class="space-y-6">
+                    
+                    <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                    <input type="hidden" name="subject" value="New Cabins On the Pomme Booking Inquiry!">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Your Full Name</label>
+                            <input type="text" id="user-name" name="name" required class="w-full border border-stone-300 rounded px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-forest">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Email Address</label>
+                            <input type="email" id="user-email" name="email" required class="w-full border border-stone-300 rounded px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-forest">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Target Date Selection</label>
+                            <input type="date" id="date-select" name="requested_date" required onchange="runLogicUpdate()" class="w-full border border-stone-300 rounded px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-forest">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Select Wedding Package</label>
+                            <select id="package-select" name="package_selected" onchange="runLogicUpdate()" class="w-full bg-white border border-stone-300 rounded px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-forest">
+                                <option value="1-day-wedding">1-Day Wedding Package (1 Lodging Night Included)</option>
+                                <option value="2-day-wedding" selected>2-Day Wedding Package (2 Lodging Nights Included)</option>
+                                <option value="elopement-outside">Boutique Elopement (Outside - Venue Only)</option>
+                                <option value="elopement-inside">Boutique Elopement (Inside - Venue Only)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Live Cost Calculator Box -->
+                    <div class="bg-stone-50 rounded border border-stone-200 p-6">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-stone-400 mb-4">Estimated Booking Calculations</h4>
+                        <div class="space-y-3 text-sm text-stone-700">
+                            <div class="flex justify-between">
+                                <span>Selected Date Category:</span>
+                                <span id="calc-day-type" class="font-semibold text-stone-900">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Required Cabin (Lock Block):</span>
+                                <span id="calc-cabin-sync" class="font-semibold text-emerald-700">Yes (Cabin Alpha Locked)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Associated Overnight Stay nights:</span>
+                                <span id="calc-nights" class="font-semibold text-stone-900">2 Nights</span>
+                            </div>
+                            <hr class="border-stone-200 my-2">
+                            <div class="flex justify-between text-base font-bold text-forest">
+                                <span>Estimated Package Price:</span>
+                                <span id="calc-package-price">$5,000.00</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-stone-500">
+                                <span>Required Booking Deposit:</span>
+                                <span id="calc-deposit">$700.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Channel Blocking Feedback Notice -->
+                    <div id="sync-notice-block" class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-sm">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-amber-600" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zm-1 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-xs font-bold text-amber-800 uppercase tracking-wider">OTA Calendar Locking Active</h3>
+                                <p class="text-xs text-amber-700 mt-1 leading-relaxed" id="sync-notice-text">
+                                    Securing this 2-Day Wedding Package locks our on-site cabin. The system will auto-sync to block Airbnb and VRBO reservations for this period.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="w-full md:w-auto bg-forest text-white px-10 py-4 font-bold uppercase tracking-wider text-xs hover:bg-gold hover:text-forest transition duration-200">
+                            Submit Inquiry & Initialize Calendar Hold
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Submission Success Box -->
+                <div id="success-state" class="hidden text-center py-12 space-y-6">
+                    <div class="inline-flex items-center justify-center bg-green-100 text-green-700 w-16 h-16 rounded-full mb-2">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-forest">Inquiry Processed Successfully!</h3>
+                    <p class="text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
+                        We have logged your target wedding date. An email with your selected options has been dispatched to your booking team. An iCal block request will temporarily reserve Cabin Alpha, preventing tourist reservations on Airbnb or VRBO.
+                    </p>
+
+                    <!-- Dynamic Secure Payment CTA -->
+                    <div id="stripe-payment-cta" class="hidden bg-stone-50 rounded-lg p-6 border border-stone-200 max-w-md mx-auto space-y-4 shadow-sm">
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-1 rounded-sm uppercase tracking-wider">Secure Payment Portal</span>
+                        <h4 class="font-bold text-forest text-base font-serif">🔒 Lock in Your Dates Now</h4>
+                        <p class="text-xs text-stone-600 leading-relaxed">
+                            To officially lock this date on our master calendar, you can pay your refundable booking deposit securely via Stripe.
+                        </p>
+                        <a id="stripe-checkout-btn" href="#" target="_blank" class="block w-full text-center bg-emerald-600 text-white font-bold tracking-wider uppercase text-xs py-3.5 rounded-sm hover:bg-emerald-700 transition shadow-md">
+                            Pay $700.00 Deposit via Stripe
+                        </a>
+                        <p class="text-[10px] text-stone-400">Powered by Stripe Security Protocols</p>
+                    </div>
+
+                    <button onclick="resetInquiryForm()" class="text-xs text-stone-500 underline hover:text-forest mt-4 block mx-auto">Submit another inquiry</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-forest text-white mt-auto py-12 border-t border-emerald-900/40">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-sm">
+            <div>
+                <h4 class="font-serif font-bold text-gold text-lg mb-4">Cabins On the Pomme</h4>
+                <p class="text-stone-400 leading-relaxed text-xs">
+                    Offering breathtaking scenic event grounds and premium local timber cabin structure in Missouri's beautiful Pomme de Terre area.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4">Quick Navigation</h4>
+                <ul class="space-y-2 text-stone-400 text-xs">
+                    <li><a href="#about" class="hover:text-gold transition">Our Story & Experience</a></li>
+                    <li><a href="#cabins" class="hover:text-gold transition">The Cabin</a></li>
+                    <li><a href="#venue" class="hover:text-gold transition">Wedding Venue Options</a></li>
+                    <li><a href="#gallery" class="hover:text-gold transition">Inspiration Gallery</a></li>
+                    <li><a href="#tour" class="hover:text-gold transition">Video Tour</a></li>
+                    <li><a href="#pricing" class="hover:text-gold transition">Investment & Rates</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4">Target Search Locations</h4>
+                <p class="text-stone-400 leading-relaxed text-xs">
+                    Conveniently accessible from Kansas City, Springfield, and across Central Missouri. Proudly serving local brides seeking memorable destination weddings.
+                </p>
+                <p class="text-[11px] text-stone-500 mt-4">&copy; 2026 Cabins On the Pomme. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="diagnostics-widget" class="fixed bottom-4 right-4 z-[9999]">
+        <button onclick="toggleDiagnostics()" class="bg-stone-900 hover:bg-forest text-gold text-xs font-bold px-4 py-3.5 rounded-full shadow-2xl flex items-center gap-2 border border-stone-800 transition transform hover:scale-105 duration-200">
+            <span>🛠️</span> Website Setup & Creator Tool <span id="diag-badge" class="bg-red-500 text-white rounded-full px-1.5 py-0.5 text-[9px] hidden">0</span>
+        </button>
+        
+        <div id="diagnostics-panel" class="hidden absolute bottom-16 right-0 bg-white border border-stone-200 rounded-2xl shadow-2xl p-6 w-[340px] md:w-[480px] text-xs max-h-[500px] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-stone-100 pb-3 mb-4">
+                <div>
+                    <h4 class="font-bold text-forest text-sm">Cabins On the Pomme - Creator Tool</h4>
+                    <p class="text-[10px] text-stone-400 font-sans">Setup forms, check hosting, or embed photos</p>
+                </div>
+                <button onclick="toggleDiagnostics()" class="text-stone-400 hover:text-stone-600 text-lg font-bold p-1">&times;</button>
+            </div>
+
+            <!-- Panel Navigation Tabs -->
+            <div class="flex border-b border-stone-100 mb-4 text-center">
+                <button id="tab-btn-diag" onclick="switchPanelTab('diag')" class="flex-1 pb-2 border-b-2 border-forest font-bold text-forest text-[11px]">Diagnostics</button>
+                <button id="tab-btn-embed" onclick="switchPanelTab('embed')" class="flex-1 pb-2 border-b-2 border-transparent text-stone-500 hover:text-stone-800 font-bold text-[11px] flex items-center justify-center gap-1">
+                    Photo Embedder
+                </button>
+                <button id="tab-btn-stripe" onclick="switchPanelTab('stripe')" class="flex-1 pb-2 border-b-2 border-transparent text-stone-500 hover:text-stone-800 font-bold text-[11px] flex items-center justify-center gap-1">
+                    Stripe Connections <span class="bg-emerald-100 text-emerald-800 text-[8px] px-1 py-0.5 rounded font-mono font-bold">New</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: DIAGNOSTICS -->
+            <div id="panel-tab-content-diag" class="space-y-4">
+                <p class="text-stone-500 leading-relaxed text-[11px]">
+                    This scanner checks if your physical photos (inside your computer's <code>images</code> folder) successfully matched your website on Vercel.
+                </p>
+                <div class="space-y-2" id="diagnostics-list">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+            </div>
+
+            <!-- TAB 2: PHOTO EMBEDDER (THE MAGIC SOLUTION!) -->
+            <div id="panel-tab-content-embed" class="hidden space-y-4">
+                <div class="bg-emerald-50 text-emerald-800 p-3 rounded-lg border border-emerald-200 leading-relaxed text-[11px]">
+                    <strong>💡 How to bypass all Vercel upload bugs:</strong> 
+                    Select your actual photos below. The tool will convert them into code and bundle them inside a brand-new, single-file version of your website that you can upload directly!
+                </div>
+
+                <div class="space-y-3" id="embedder-list">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+
+                <div class="pt-4 border-t border-stone-100 flex flex-col gap-3">
+                    <button onclick="generateSingleFileWebsite()" class="w-full bg-forest text-white py-3 rounded font-bold uppercase tracking-wider text-[11px] hover:bg-gold hover:text-forest transition shadow-md">
+                        Generate Single-File Website (With Embedded Photos)
+                    </button>
+                    <p class="text-[10px] text-stone-400 text-center leading-relaxed">
+                        This downloads a fresh, optimized <code class="font-mono bg-stone-100 p-0.5 text-stone-600">index.html</code> directly to your Mac containing your custom photos embedded inside!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab system transitions
+        function switchPricingTab(tabIndex) {
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const card = document.getElementById(`pricing-card-${i}`);
+                
+                if (btn && card) {
+                    if (i === tabIndex) {
+                        btn.className = "px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition duration-150 bg-forest text-white shadow-sm";
+                        card.classList.remove('hidden');
+                    } else {
+                        btn.className = "px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition duration-150 text-stone-600 hover:text-stone-900";
+                        card.classList.add('hidden');
+                    }
+                }
+            }
+        }
+
+        // Preselect form values from tabs
+        function preselectPackage(packageVal) {
+            const selectEl = document.getElementById('package-select');
+            if (selectEl) {
+                selectEl.value = packageVal;
+                runLogicUpdate();
+            }
+        }
+
+        // Logic Calculator Processing Engine
+        function runLogicUpdate() {
+            const dateInput = document.getElementById('date-select')?.value;
+            const packageSelected = document.getElementById('package-select')?.value;
+            
+            let dayType = "-";
+            let isWeekend = false;
+
+            if (dateInput) {
+                const selectedDate = new Date(dateInput);
+                const utcDay = selectedDate.getUTCDay(); // 0 = Sun, 5 = Fri, 6 = Sat
+                if (utcDay === 0 || utcDay === 5 || utcDay === 6) {
+                    dayType = "Weekend (Friday - Sunday)";
+                    isWeekend = true;
+                } else {
+                    dayType = "Weekday (Monday - Thursday)";
+                    isWeekend = false;
+                }
+            }
+
+            const calcDayTypeEl = document.getElementById('calc-day-type');
+            if (calcDayTypeEl) calcDayTypeEl.innerText = dayType;
+
+            const calcNights = document.getElementById('calc-nights');
+            const calcCabinSync = document.getElementById('calc-cabin-sync');
+            const calcPrice = document.getElementById('calc-package-price');
+            const calcDeposit = document.getElementById('calc-deposit');
+            const syncNotice = document.getElementById('sync-notice-block');
+            const syncNoticeText = document.getElementById('sync-notice-text');
+
+            if (!calcNights || !calcCabinSync || !calcPrice || !calcDeposit || !syncNotice || !syncNoticeText) return;
+
+            if (packageSelected === '1-day-wedding') {
+                calcNights.innerText = "1 Night (Cabin Included)";
+                calcCabinSync.innerText = "Active (Cabin Alpha Locked)";
+                calcCabinSync.className = "font-semibold text-emerald-700";
+                calcPrice.innerText = isWeekend ? "$4,000.00" : "$2,500.00";
+                calcDeposit.innerText = "$700.00 Deposit Due";
+                syncNotice.classList.remove('hidden');
+                syncNoticeText.innerText = `Booking a 1-Day Wedding on a ${isWeekend ? 'Weekend' : 'Weekday'} automatically issues a 1-night blocking lock for our cabin across Airbnb & VRBO to clear your dates.`;
+            
+            } else if (packageSelected === '2-day-wedding') {
+                calcNights.innerText = "2 Nights (Cabin Included)";
+                calcCabinSync.innerText = "Active (Cabin Alpha Locked)";
+                calcCabinSync.className = "font-semibold text-emerald-700";
+                calcPrice.innerText = isWeekend ? "$5,000.00" : "$3,500.00";
+                calcDeposit.innerText = "$700.00 Deposit Due";
+                syncNotice.classList.remove('hidden');
+                syncNoticeText.innerText = `Booking a 2-Day Wedding Package on a ${isWeekend ? 'Weekend' : 'Weekday'} automatically locks our cabin for 2 consecutive nights on VRBO & Airbnb.`;
+
+            } else if (packageSelected === 'elopement-outside') {
+                calcNights.innerText = "0 Nights (Venue Access Only)";
+                calcCabinSync.innerText = "Inactive (No Cabin Stay)";
+                calcCabinSync.className = "font-semibold text-stone-500";
+                calcPrice.innerText = "$500.00";
+                calcDeposit.innerText = "Full Amount Due At Booking";
+                syncNotice.classList.add('hidden');
+
+            } else if (packageSelected === 'elopement-inside') {
+                calcNights.innerText = "0 Nights (Venue Access Only)";
+                calcCabinSync.innerText = "Inactive (No Cabin Stay)";
+                calcCabinSync.className = "font-semibold text-stone-500";
+                calcPrice.innerText = "$600.00";
+                calcDeposit.innerText = "Full Amount Due At Booking";
+                syncNotice.classList.add('hidden');
+            }
+        }
+
+        // Web3Forms AJAX Form Submission Integration
+        async function handleInquirySubmission(event) {
+            event.preventDefault();
+            const form = document.getElementById('wedding-inquiry-form');
+            if (!form) return;
+            const formData = new FormData(form);
+            
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn ? submitBtn.innerText : "Submit Inquiry";
+            if (submitBtn) {
+                submitBtn.innerText = "Sending Inquiry...";
+                submitBtn.disabled = true;
+            }
+
+            // Determine if Stripe Payment Link has been configured
+            const stripeUrl = STRIPE_CONFIG['deposit-link'] || '';
+            const stripeCta = document.getElementById('stripe-payment-cta');
+            const stripeBtn = document.getElementById('stripe-checkout-btn');
+
+            if (stripeUrl && stripeUrl.length > 5) {
+                if (stripeBtn) stripeBtn.href = stripeUrl;
+                if (stripeCta) stripeCta.classList.remove('hidden');
+            } else {
+                if (stripeCta) stripeCta.classList.add('hidden');
+            }
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                
+                if (response.ok) {
+                    form.classList.add('hidden');
+                    document.getElementById('success-state')?.classList.remove('hidden');
+                } else {
+                    if (submitBtn) {
+                        submitBtn.innerText = originalText;
+                        submitBtn.disabled = false;
+                    }
+                    const errorBox = document.createElement('div');
+                    errorBox.className = "bg-red-50 border-l-4 border-red-500 p-4 text-xs text-red-700 mt-4";
+                    errorBox.innerText = "Failed to transmit form. Please verify your internet connection or email us directly.";
+                    form.appendChild(errorBox);
+                }
+            } catch (error) {
+                if (submitBtn) {
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
+                }
+            }
+        }
+
+        function resetInquiryForm() {
+            document.getElementById('wedding-inquiry-form')?.reset();
+            document.getElementById('wedding-inquiry-form')?.classList.remove('hidden');
+            document.getElementById('success-state')?.classList.add('hidden');
+            runLogicUpdate();
+        }
+
+        // Mobile nav toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        let slideIndex = 0;
+        let slideInterval;
+        const slides = document.getElementsByClassName("slide");
+        const dots = document.getElementsByClassName("slide-dot");
+
+        function showSlide(index) {
+            if (slides.length === 0) return;
+            if (index >= slides.length) { slideIndex = 0; }
+            else if (index < 0) { slideIndex = slides.length - 1; }
+            else { slideIndex = index; }
+
+            for (let i = 0; i < slides.length; i++) {
+                if (slides[i]) {
+                    slides[i].classList.remove('opacity-100', 'z-10');
+                    slides[i].classList.add('opacity-0', 'z-0');
+                }
+                if (dots[i]) {
+                    dots[i].classList.remove('bg-gold');
+                    dots[i].classList.add('bg-white/50');
+                }
+            }
+
+            if (slides[slideIndex]) {
+                slides[slideIndex].classList.remove('opacity-0', 'z-0');
+                slides[slideIndex].classList.add('opacity-100', 'z-10');
+            }
+            if (dots[slideIndex]) {
+                dots[slideIndex].classList.remove('bg-white/50');
+                dots[slideIndex].classList.add('bg-gold');
+            }
+        }
+
+        function nextSlide() {
+            showSlide(slideIndex + 1);
+            resetSlideshowTimer();
+        }
+
+        function prevSlide() {
+            showSlide(slideIndex - 1);
+            resetSlideshowTimer();
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetSlideshowTimer();
+        }
+
+        function startSlideshowTimer() {
+            slideInterval = setInterval(() => {
+                showSlide(slideIndex + 1);
+            }, 5000);
+        }
+
+        function resetSlideshowTimer() {
+            clearInterval(slideInterval);
+            startSlideshowTimer();
+        }
+
+        let cabinSlideIndex = 0;
+        let cabinSlideInterval;
+        const cabinSlides = document.getElementsByClassName("cabin-slide");
+        const cabinDots = document.getElementsByClassName("cabin-slide-dot");
+
+        function showCabinSlide(index) {
+            if (cabinSlides.length === 0) return;
+            if (index >= cabinSlides.length) { cabinSlideIndex = 0; }
+            else if (index < 0) { cabinSlideIndex = cabinSlides.length - 1; }
+            else { cabinSlideIndex = index; }
+
+            for (let i = 0; i < cabinSlides.length; i++) {
+                if (cabinSlides[i]) {
+                    cabinSlides[i].classList.remove('opacity-100', 'z-10');
+                    cabinSlides[i].classList.add('opacity-0', 'z-0');
+                }
+                if (cabinDots[i]) {
+                    cabinDots[i].classList.remove('bg-gold');
+                    cabinDots[i].classList.add('bg-white/50');
+                }
+            }
+
+            if (cabinSlides[cabinSlideIndex]) {
+                cabinSlides[cabinSlideIndex].classList.remove('opacity-0', 'z-0');
+                cabinSlides[cabinSlideIndex].classList.add('opacity-100', 'z-10');
+            }
+            if (cabinDots[cabinSlideIndex]) {
+                cabinDots[cabinSlideIndex].classList.remove('bg-white/50');
+                cabinDots[cabinSlideIndex].classList.add('bg-gold');
+            }
+        }
+
+        function nextCabinSlide() {
+            showCabinSlide(cabinSlideIndex + 1);
+            resetCabinSlideshowTimer();
+        }
+
+        function prevCabinSlide() {
+            showCabinSlide(cabinSlideIndex - 1);
+            resetCabinSlideshowTimer();
+        }
+
+        function goToCabinSlide(index) {
+            showCabinSlide(index);
+            resetCabinSlideshowTimer();
+        }
+
+        function startCabinSlideshowTimer() {
+            cabinSlideInterval = setInterval(() => {
+                showCabinSlide(cabinSlideIndex + 1);
+            }, 6000);
+        }
+
+        function resetCabinSlideshowTimer() {
+            clearInterval(cabinSlideInterval);
+            startCabinSlideshowTimer();
+        }
+
+        const slideshowContainer = document.getElementById('slideshow-container');
+        if (slideshowContainer) {
+            let startX = 0;
+            let endX = 0;
+            slideshowContainer.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            }, { passive: true });
+
+            slideshowContainer.addEventListener('touchend', (e) => {
+                endX = e.changedTouches[0].clientX;
+                const diffX = startX - endX;
+                if (Math.abs(diffX) > 50) {
+                    if (diffX > 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                }
+            }, { passive: true });
+        }
+
+        // Touch swiping support for Cabin Slideshow
+        const cabinSlideshowContainer = document.getElementById('cabin-slideshow-container');
+        if (cabinSlideshowContainer) {
+            let startX = 0;
+            let endX = 0;
+            cabinSlideshowContainer.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            }, { passive: true });
+
+            cabinSlideshowContainer.addEventListener('touchend', (e) => {
+                endX = e.changedTouches[0].clientX;
+                const diffX = startX - endX;
+                if (Math.abs(diffX) > 50) {
+                    if (diffX > 0) {
+                        nextCabinSlide();
+                    } else {
+                        prevCabinSlide();
+                    }
+                }
+            }, { passive: true });
+        }
+
+        // Creator Panel / Diagnostics Panel Functions
+        function toggleDiagnostics() {
+            const panel = document.getElementById('diagnostics-panel');
+            if (panel) panel.classList.toggle('hidden');
+        }
+
+        function switchPanelTab(tabName) {
+            const diagBtn = document.getElementById('tab-btn-diag');
+            const embedBtn = document.getElementById('tab-btn-embed');
+            const diagContent = document.getElementById('panel-tab-content-diag');
+            const embedContent = document.getElementById('panel-tab-content-embed');
+
+            if (tabName === 'diag') {
+                diagBtn.className = "flex-1 pb-2 border-b-2 border-forest font-bold text-forest";
+                embedBtn.className = "flex-1 pb-2 border-b-2 border-transparent text-stone-500 hover:text-stone-800 font-bold flex items-center justify-center gap-1";
+                diagContent.classList.remove('hidden');
+                embedContent.classList.add('hidden');
+            } else {
+                embedBtn.className = "flex-1 pb-2 border-b-2 border-forest font-bold text-forest flex items-center justify-center gap-1";
+                diagBtn.className = "flex-1 pb-2 border-b-2 border-transparent text-stone-500 hover:text-stone-800 font-bold";
+                embedContent.classList.remove('hidden');
+                diagContent.classList.add('hidden');
+                renderEmbedderList();
+            }
+        }
+
+        // Render photo embedder list
+        const SLOTS_META = [
+            { id: "hero-bg", label: "Hero Background (Top banner)" },
+            { id: "cabin-slide-1", label: "Cabin Slide 1 (Exterior)" },
+            { id: "cabin-slide-2", label: "Cabin Slide 2 (Interior Bedroom)" },
+            { id: "cabin-slide-3", label: "Cabin Slide 3 (Living Space)" },
+            { id: "cabin-slide-4", label: "Cabin Slide 4 (Detail Decor)" },
+            { id: "venue-grounds", label: "The Event Grounds" },
+            { id: "gallery-1", label: "Slideshow - Slide 1" },
+            { id: "gallery-2", label: "Slideshow - Slide 2" },
+            { id: "gallery-3", label: "Slideshow - Slide 3" },
+            { id: "gallery-4", label: "Slideshow - Slide 4" },
+            { id: "gallery-5", label: "Slideshow - Slide 5" },
+            { id: "grid-1", label: "Grid - Item 1 (Loft Bedroom)" },
+            { id: "grid-2", label: "Grid - Item 2 (Ceremony Arbor)" },
+            { id: "grid-3", label: "Grid - Item 3 (Reception Decor)" },
+            { id: "grid-4", label: "Grid - Item 4 (Porch Swings)" },
+            { id: "grid-5", label: "Grid - Item 5 (Stone Campfire Pit)" },
+            { id: "grid-6", label: "Grid - Item 6 (Scenic Trails)" }
+        ];
+
+        function renderEmbedderList() {
+            const list = document.getElementById('embedder-list');
+            if (!list) return;
+            list.innerHTML = "";
+
+            SLOTS_META.forEach(slot => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex flex-col p-3 rounded-lg bg-stone-50 border border-stone-200 gap-2";
+                
+                // Check if currently cached or embedded
+                const isEmbedded = EMBEDDED_IMAGES[slot.id] && EMBEDDED_IMAGES[slot.id].length > 100;
+                const cached = localStorage.getItem(`pomme_cached_${slot.id}`);
+                const hasPhoto = isEmbedded || cached;
+
+                itemDiv.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-stone-700 text-[11px]">${slot.label}</span>
+                        <span id="badge-${slot.id}" class="text-[9px] px-1.5 py-0.5 rounded font-bold ${hasPhoto ? 'bg-green-100 text-green-800' : 'bg-stone-200 text-stone-600'}">
+                            ${hasPhoto ? 'Photo Loaded' : 'No Photo'}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="file" id="file-${slot.id}" accept="image/*" onchange="handleFileSelect('${slot.id}')" class="hidden">
+                        <button onclick="document.getElementById('file-${slot.id}').click()" class="bg-white border border-stone-300 text-stone-700 px-3 py-1.5 rounded font-semibold text-[10px] hover:bg-stone-50 transition flex-1">
+                            Choose Image file
+                        </button>
+                        ${hasPhoto ? `<button onclick="clearPhoto('${slot.id}')" class="text-red-600 hover:text-red-800 font-semibold px-2 text-[10px]">&times; Clear</button>` : ''}
+                    </div>
+                `;
+                list.appendChild(itemDiv);
+            });
+        }
+
+        function handleFileSelect(slotId) {
+            const fileInput = document.getElementById(`file-${slotId}`);
+            if (!fileInput || !fileInput.files || fileInput.files.length === 0) return;
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result;
+                
+                // Cache locally so it displays instantly in this browser session
+                localStorage.setItem(`pomme_cached_${slotId}`, base64);
+                
+                // Temporarily assign to embedded images session state
+                EMBEDDED_IMAGES[slotId] = base64;
+
+                // Update UI image elements instantly
+                const imgElements = document.querySelectorAll(`img[data-slot="${slotId}"]`);
+                imgElements.forEach(img => {
+                    img.src = base64;
+                    img.onerror = null;
+                });
+
+                // Rerender lists
+                renderEmbedderList();
+                runVisualDiagnostics();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearPhoto(slotId) {
+            localStorage.removeItem(`pomme_cached_${slotId}`);
+            EMBEDDED_IMAGES[slotId] = "";
+            
+            // Trigger refresh (it will drop back to standard paths / stock fallback)
+            const imgElements = document.querySelectorAll(`img[data-slot="${slotId}"]`);
+            imgElements.forEach(img => {
+                img.dataset.attemptIndex = '0';
+                img.src = `images/${slotId}.jpg`; 
+            });
+
+            renderEmbedderList();
+            runVisualDiagnostics();
+        }
+
+        async function runVisualDiagnostics() {
+            const listContainer = document.getElementById('diagnostics-list');
+            if (!listContainer) return;
+            listContainer.innerHTML = "";
+            let errorCount = 0;
+
+            for (const slot of SLOTS_META) {
+                const originalPath = `images/${slot.id}.jpg`;
+                const candidates = getCandidates(originalPath);
+                let loadedSrc = null;
+
+                // 1. Check if Embedded Database or Local Storage Cache has base64 data
+                const isEmbedded = EMBEDDED_IMAGES[slot.id] && EMBEDDED_IMAGES[slot.id].length > 100;
+                const cached = localStorage.getItem(`pomme_cached_${slot.id}`);
+
+                if (isEmbedded || cached) {
+                    loadedSrc = "Embedded (Base64 Web Code)";
+                } else {
+                    // 2. Test candidate paths
+                    for (const candidate of candidates) {
+                        const isSuccess = await testImageLoad(candidate);
+                        if (isSuccess) {
+                            loadedSrc = candidate;
+                            break;
+                        }
+                    }
+                }
+
+                const itemRow = document.createElement('div');
+                itemRow.className = "flex flex-col p-2 rounded bg-stone-50 border border-stone-150";
+
+                if (loadedSrc) {
+                    itemRow.innerHTML = `
+                        <div class="flex items-center justify-between text-green-700 font-bold mb-1">
+                            <span>✅ ${slot.label}</span>
+                            <span class="bg-green-100 text-[9px] px-1.5 py-0.5 rounded">Linked</span>
+                        </div>
+                        <p class="text-[9px] text-stone-500 break-all font-mono">Source: ${loadedSrc.substring(0, 40)}...</p>
+                    `;
+                } else {
+                    errorCount++;
+                    itemRow.innerHTML = `
+                        <div class="flex items-center justify-between text-red-600 font-bold mb-1">
+                            <span>❌ ${slot.label}</span>
+                            <span class="bg-red-100 text-[9px] px-1.5 py-0.5 rounded">Missing</span>
+                        </div>
+                        <p class="text-[9px] text-stone-600 mb-1 leading-relaxed">No file found at <code>${originalPath}</code>.</p>
+                        <div class="bg-amber-50 text-[9px] text-amber-800 p-1.5 rounded border border-amber-200 font-serif leading-relaxed">
+                            💡 Use the <strong>Photo Embedder</strong> tab above to upload this image directly from your computer!
+                        </div>
+                    `;
+                }
+
+                listContainer.appendChild(itemRow);
+            }
+
+            const badge = document.getElementById('diag-badge');
+            if (badge) {
+                if (errorCount > 0) {
+                    badge.innerText = errorCount;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+        }
+
+        function testImageLoad(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = url;
+            });
+        }
+
+        // This compiles the live state + custom photos into a single standalone HTML file!
+        function generateSingleFileWebsite() {
+            // Write hardcoded database entries from whatever the user loaded in local storage
+            const outputImages = { ...EMBEDDED_IMAGES };
+            SLOTS_META.forEach(slot => {
+                const cachedVal = localStorage.getItem(`pomme_cached_${slot.id}`);
+                if (cachedVal) {
+                    outputImages[slot.id] = cachedVal;
+                }
+            });
+
+            // Get the entire current raw HTML content of the document
+            let rawHtml = document.documentElement.outerHTML;
+
+            // Locate EMBEDDED_IMAGES database inside rawHtml and replace it with compiled database
+            const databaseStringRegex = /const\s+EMBEDDED_IMAGES\s*=\s*\{[\s\S]*?\};/;
+            const newDatabaseDeclaration = `const EMBEDDED_IMAGES = ${JSON.stringify(outputImages, null, 12)};`;
+            rawHtml = rawHtml.replace(databaseStringRegex, newDatabaseDeclaration);
+
+            // Locate and compile Stripe Connections object
+            const stripeConfigRegex = /const\s+STRIPE_CONFIG\s*=\s*\{[\s\S]*?\};/;
+            const newStripeDeclaration = `const STRIPE_CONFIG = ${JSON.stringify(STRIPE_CONFIG, null, 12)};`;
+            rawHtml = rawHtml.replace(stripeConfigRegex, newStripeDeclaration);
+
+            // Clean up selections tags if any got injected
+            rawHtml = rawHtml.replace(/<selection-tag>/g, "").replace(/<\/selection-tag>/g, "");
+
+            // Build a file blob and trigger an automatic browser download
+            const blob = new Blob(['<!DOCTYPE html>\n' + rawHtml], { type: "text/html" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "index.html";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        window.onload = function() {
+            initializeEmbeddedImages();
+            runLogicUpdate();
+            startSlideshowTimer();
+            startCabinSlideshowTimer();
+            setTimeout(runVisualDiagnostics, 1000);
+        };
+    </script>
+</body>
+</html>
